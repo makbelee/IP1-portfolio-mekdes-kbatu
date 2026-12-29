@@ -1,0 +1,94 @@
+<!-- contact.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Mekdes Kbatu</title>
+  <meta name="description" content="Contact form with client-side validation for collaborations and remote roles.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">Mekdes Kbatu <span lang="am">/ መቅደስ ቅባቱ</span></a>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul class="nav__list" id="nav-list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="about.html">About</a></li>
+          <li><a class="nav__link" href="projects.html">Projects</a></li>
+          <li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn--ghost" type="button" id="theme-toggle" aria-pressed="false">Dark Theme</button>
+    </div>
+  </header>
+
+  <main class="site-main container">
+    <h1>Contact</h1>
+    <form id="contact-form" novalidate>
+      <fieldset>
+        <legend>Project Inquiry</legend>
+
+        <div class="form-field">
+          <label for="name">Your Name</label>
+          <input id="name" name="name" type="text" required minlength="2" aria-describedby="name-error">
+          <p class="form-error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required aria-describedby="email-error">
+          <p class="form-error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="service">Service Needed</label>
+          <select id="service" name="service" required aria-describedby="service-error">
+            <option value="">Select one</option>
+            <option value="social-management">Social Media Management</option>
+            <option value="video-editing">Short-Form / Promo Editing</option>
+            <option value="web-collab">Frontend Collaboration</option>
+          </select>
+          <p class="form-error" id="service-error" role="alert"></p>
+        </div>
+
+        <fieldset class="form-field">
+          <legend>Work Mode</legend>
+          <label><input type="radio" name="mode" value="remote" required> Remote</label>
+          <label><input type="radio" name="mode" value="hybrid"> Hybrid</label>
+          <p class="form-error" id="mode-error" role="alert"></p>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" rows="4" required minlength="15" aria-describedby="message-error"></textarea>
+          <p class="form-error" id="message-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label><input id="privacy" name="privacy" type="checkbox" required aria-describedby="privacy-error"> I confirm this message is local-only (not sent to a server).</label>
+          <p class="form-error" id="privacy-error" role="alert"></p>
+        </div>
+
+        <button class="btn" type="submit">Send Inquiry</button>
+      </fieldset>
+      <div class="form-status" id="form-status" aria-live="polite" hidden></div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Mekdes Kbatu</p>
+      <p>No personal phone or home address published.</p>
+    </div>
+  </footer>
+</body>
+</html>
